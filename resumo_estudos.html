@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo de Estudos – Aspectos Legais da Tecnologia da Informação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --bg-card-hover: #1c2b4a;
+            --accent-1: #6c63ff;
+            --accent-2: #e94560;
+            --accent-3: #00d2ff;
+            --accent-4: #7b68ee;
+            --accent-5: #f7971e;
+            --accent-6: #00c9a7;
+            --accent-7: #ff6b6b;
+            --text-primary: #e8e8f0;
+            --text-secondary: #a0a0c0;
+            --text-muted: #6b6b8d;
+            --border: #2a2a4a;
+            --glow-1: rgba(108, 99, 255, 0.15);
+            --glow-2: rgba(233, 69, 96, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ============ HEADER ============ */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1a3e 50%, var(--bg-primary) 100%);
+            padding: 80px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, var(--glow-1) 0%, transparent 40%),
+                        radial-gradient(circle at 70% 60%, var(--glow-2) 0%, transparent 40%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-3%, 3%) scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-4));
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-3) 50%, var(--accent-1) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ============ NAVIGATION ============ */
+        .nav-container {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-inner::-webkit-scrollbar { display: none; }
+
+        .nav-link {
+            padding: 14px 18px;
+            white-space: nowrap;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-3);
+            border-bottom-color: var(--accent-3);
+        }
+
+        .nav-link .nav-num {
+            display: inline-block;
+            background: var(--bg-card);
+            color: var(--accent-1);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 6px;
+        }
+
+        /* ============ MAIN CONTENT ============ */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* ============ SECTION ============ */
+        .section {
+            margin-bottom: 60px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .section-header .topic-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* ============ CARDS ============ */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .card:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 .emoji {
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .card ul, .card ol {
+            margin: 12px 0;
+            padding-left: 24px;
+        }
+
+        .card li {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+        }
+
+        .card li strong {
+            color: var(--text-primary);
+        }
+
+        /* ============ HIGHLIGHT BOX ============ */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.08), rgba(0, 210, 255, 0.05));
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-left: 4px solid var(--accent-1);
+            border-radius: 0 12px 12px 0;
+            padding: 18px 22px;
+            margin: 16px 0;
+        }
+
+        .highlight-box.warning {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.08), rgba(255, 107, 107, 0.05));
+            border-color: rgba(233, 69, 96, 0.2);
+            border-left-color: var(--accent-2);
+        }
+
+        .highlight-box.success {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.08), rgba(0, 210, 255, 0.05));
+            border-color: rgba(0, 201, 167, 0.2);
+            border-left-color: var(--accent-6);
+        }
+
+        .highlight-box.info {
+            background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), rgba(108, 99, 255, 0.05));
+            border-color: rgba(0, 210, 255, 0.2);
+            border-left-color: var(--accent-3);
+        }
+
+        .highlight-box p {
+            color: var(--text-primary) !important;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .highlight-box .label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        /* ============ TABLE ============ */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 16px 0;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-4));
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        tbody tr {
+            background: var(--bg-card);
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        /* ============ TAGS ============ */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .tag-law { background: rgba(108, 99, 255, 0.15); color: var(--accent-1); }
+        .tag-concept { background: rgba(0, 210, 255, 0.15); color: var(--accent-3); }
+        .tag-important { background: rgba(233, 69, 96, 0.15); color: var(--accent-2); }
+        .tag-tip { background: rgba(0, 201, 167, 0.15); color: var(--accent-6); }
+
+        /* ============ PYRAMID ============ */
+        .pyramid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            margin: 20px 0;
+        }
+
+        .pyramid-level {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #fff;
+            transition: transform 0.2s;
+        }
+
+        .pyramid-level:hover { transform: scale(1.03); }
+
+        /* ============ BACK TO TOP ============ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-4));
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(108, 99, 255, 0.4);
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(108, 99, 255, 0.6);
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* ============ ACCORDION ============ */
+        details {
+            margin-bottom: 8px;
+        }
+
+        details summary {
+            cursor: pointer;
+            padding: 12px 16px;
+            background: rgba(108, 99, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            transition: all 0.3s;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        details summary::-webkit-details-marker { display: none; }
+
+        details summary::before {
+            content: '▸';
+            font-size: 0.8rem;
+            color: var(--accent-1);
+            transition: transform 0.3s;
+        }
+
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        details summary:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--accent-1);
+        }
+
+        details .details-content {
+            padding: 16px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-left: 2px solid var(--accent-1);
+            margin: 8px 0 8px 16px;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero { padding: 50px 16px 40px; }
+            .container { padding: 24px 16px 60px; }
+            .card { padding: 20px; }
+            .section-header h2 { font-size: 1.3rem; }
+        }
+
+        /* ============ PRINT ============ */
+        @media print {
+            body { background: #fff; color: #222; }
+            .nav-container, .back-to-top, .hero::before { display: none; }
+            .card { border: 1px solid #ddd; break-inside: avoid; }
+            .hero { background: none; border-bottom: 2px solid #333; }
+            .hero h1 { -webkit-text-fill-color: #222; background: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+    <div class="hero-content">
+        <span class="hero-badge">📚 Material de Estudo para Prova</span>
+        <h1>Aspectos Legais da Tecnologia da Informação</h1>
+        <p>Resumo completo e didático de todos os 7 tópicos da disciplina — Direito Digital, Constituição, Direitos Autorais, Comércio Eletrônico, Crimes Cibernéticos e LGPD.</p>
+    </div>
+</header>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="nav-container">
+    <div class="nav-inner">
+        <a href="#t1" class="nav-link"><span class="nav-num">01</span>Aspectos Legais</a>
+        <a href="#t2" class="nav-link"><span class="nav-num">02</span>Intro ao Direito</a>
+        <a href="#t3" class="nav-link"><span class="nav-num">03</span>Constituição</a>
+        <a href="#t4" class="nav-link"><span class="nav-num">04</span>Direitos Autorais</a>
+        <a href="#t5" class="nav-link"><span class="nav-num">05</span>Comércio Eletrônico</a>
+        <a href="#t6" class="nav-link"><span class="nav-num">06</span>Crimes Cibernéticos</a>
+        <a href="#t7" class="nav-link"><span class="nav-num">07</span>LGPD</a>
+    </div>
+</nav>
+
+<main class="container">
+
+<!-- ==================== TÓPICO 01 ==================== -->
+<section class="section" id="t1">
+    <div class="section-header">
+        <div class="section-icon" style="background: linear-gradient(135deg, #6c63ff, #4834d4);">💻</div>
+        <div>
+            <span class="topic-label" style="color: var(--accent-1);">Tópico 01</span>
+            <h2>Introdução aos Aspectos Legais da Informática</h2>
+        </div>
+    </div>
+
+    <div class="card" style="--accent: var(--accent-1);">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-1),var(--accent-3));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🌐</span> Contexto Histórico</h3>
+        <p>Em <strong>12 de agosto de 1981</strong>, a IBM lançou o primeiro computador pessoal (IBM 5150), marcando a transição da <strong>era industrial</strong> para a <strong>era da sociedade da informação</strong>. Bill Gates (Microsoft) e Steve Jobs (Apple) impulsionaram essa revolução com softwares e dispositivos que transformaram a vida moderna.</p>
+        <p>Em <strong>1990</strong>, surgiu a <strong>World Wide Web (WWW)</strong>, baseada em HTML, que transformou a Internet em uma rede acessível graficamente. A massificação da Internet trouxe avanços, mas também <strong>impactos sociais e legais</strong>.</p>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-2),var(--accent-5));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">⚖️</span> Direito Digital — Conceito</h3>
+        <p>O Direito Digital é um <strong>ramo novo do Direito</strong> que surgiu para regular situações jurídicas no ambiente digital. Toda utilização do ambiente digital gera <strong>direitos, deveres, obrigações e responsabilidades</strong>.</p>
+        <div class="highlight-box info">
+            <span class="label" style="color: var(--accent-3);">Atenção para a Prova</span>
+            <p>A insegurança jurídica ocorre porque os vestígios digitais são <strong>complexos</strong> (arquivos, fotos), <strong>voláteis</strong> (podem ser apagados), estão <strong>misturados com dados legítimos</strong> e muitas vezes <strong>armazenados a grandes distâncias</strong> em servidores de provedores.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-6),var(--accent-3));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📜</span> Marco Civil da Internet — Lei nº 12.965/2014</h3>
+        <p>Principal documento do Direito Digital brasileiro. Define os <strong>princípios do uso da Internet</strong>:</p>
+        <ul>
+            <li><strong>Liberdade de expressão</strong> e comunicação</li>
+            <li><strong>Proteção da privacidade</strong> e dos dados pessoais</li>
+            <li><strong>Neutralidade de rede</strong> — provedores não podem discriminar tráfego</li>
+            <li><strong>Responsabilização</strong> dos agentes conforme suas atividades</li>
+            <li><strong>Guarda de dados de conexão:</strong> prazo de <strong>1 ano</strong></li>
+        </ul>
+        <div class="highlight-box warning">
+            <span class="label" style="color: var(--accent-2);">Importante</span>
+            <p>O Marco Civil <strong>não tipifica crimes</strong>, mas garante a <strong>rastreabilidade</strong> necessária para investigação de crimes cibernéticos.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-5),var(--accent-2));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🔒</span> Lei Carolina Dieckmann — Lei nº 12.737/2012</h3>
+        <p>Tipificou o crime de <strong>invasão de dispositivos informáticos</strong> e instalação de códigos maliciosos. Atualizada pela <strong>Lei nº 14.155/2021</strong> que:</p>
+        <ul>
+            <li>Aumentou a pena máxima para <strong>4 anos de reclusão</strong></li>
+            <li><strong>Retirou a necessidade</strong> de violação de dispositivo de segurança</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-4),var(--accent-1));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🌍</span> Convenção de Budapeste</h3>
+        <p>Tratado internacional sobre Crimes Cibernéticos (2000), com <strong>47 países signatários</strong>. Estabelece princípios e diretrizes, como a guarda de dados de conexão por pelo menos <strong>3 anos</strong>.</p>
+        <div class="highlight-box">
+            <span class="label" style="color: var(--accent-1);">Nota</span>
+            <p>O Brasil <strong>ainda não é signatário</strong> da Convenção de Budapeste. No Brasil, o Marco Civil define o prazo de <strong>1 ano</strong> para guarda de dados.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-3),var(--accent-6));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📋</span> Impactos nos Ramos do Direito</h3>
+        <ul>
+            <li><strong>Direito Constitucional:</strong> conflitos sobre liberdade de expressão × honra; uso indevido de imagem, violação de privacidade em redes sociais</li>
+            <li><strong>Direito Civil:</strong> uso indevido de imagem, direitos autorais, responsabilidade civil dos provedores</li>
+            <li><strong>Direito Trabalhista:</strong> monitoramento de rede Wi-Fi/e-mail corporativo, horas extras em home office, políticas de uso dos meios eletrônicos</li>
+            <li><strong>Direito Penal:</strong> crimes à distância, falso anonimato, ofensas online, fraudes, furto digital, pedofilia</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ==================== TÓPICO 02 ==================== -->
+<section class="section" id="t2">
+    <div class="section-header">
+        <div class="section-icon" style="background: linear-gradient(135deg, #e94560, #c0392b);">⚖️</div>
+        <div>
+            <span class="topic-label" style="color: var(--accent-2);">Tópico 02</span>
+            <h2>Introdução ao Direito</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-2),var(--accent-5));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📖</span> Conceitos Básicos</h3>
+        <ul>
+            <li><strong>Direito:</strong> conjunto de normas positivadas (escritas) que seguem um ideal de justiça</li>
+            <li><strong>Lei:</strong> fonte do Direito, dotada de <strong>generalidade</strong> (atinge a todos), <strong>forma escrita</strong> e <strong>constitucionalidade</strong> (deve estar conforme a Constituição)</li>
+            <li><strong>Três Poderes:</strong> Executivo, Legislativo e Judiciário — independentes e harmônicos entre si</li>
+        </ul>
+        <div class="highlight-box success">
+            <span class="label" style="color: var(--accent-6);">Dica de Prova</span>
+            <p><strong>Sistema de freios e contrapesos:</strong> cada poder pode observar e reprimir mutuamente os demais, garantindo o Estado Democrático de Direito.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-1),var(--accent-4));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🏛️</span> Poder Judiciário</h3>
+        <ul>
+            <li>É <strong>inerte</strong> — só atua quando provocado</li>
+            <li>Função típica: <strong>jurisdicional</strong> (aplicar a lei ao caso concreto)</li>
+            <li>Funções atípicas: <strong>legislativa e administrativa</strong></li>
+            <li>É o <strong>guardião da Constituição</strong>, preservando legalidade e igualdade</li>
+            <li>Órgãos: STF, CNJ, STJ, Justiça Federal, do Trabalho, Eleitoral, Militar e Estadual</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-6),var(--accent-3));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🔺</span> Hierarquia das Leis — Pirâmide de Kelsen</h3>
+        <div class="pyramid">
+            <div class="pyramid-level" style="width: 40%; background: linear-gradient(135deg, #e94560, #c0392b);">Constituição Federal</div>
+            <div class="pyramid-level" style="width: 52%; background: linear-gradient(135deg, #6c63ff, #4834d4);">Leis Complementares</div>
+            <div class="pyramid-level" style="width: 64%; background: linear-gradient(135deg, #7b68ee, #6c63ff);">Leis Ordinárias / Delegadas / Medidas Provisórias</div>
+            <div class="pyramid-level" style="width: 76%; background: linear-gradient(135deg, #00d2ff, #00a6cc);">Decretos Legislativos</div>
+            <div class="pyramid-level" style="width: 88%; background: linear-gradient(135deg, #00c9a7, #00a08a);">Resoluções e Portarias</div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-top: 8px;">Normas inferiores devem estar em conformidade com as superiores. Não há hierarquia entre leis federais, estaduais e municipais — o que pode haver é <strong>conflito de competências</strong>.</p>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-5),var(--accent-7));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">⚡</span> Devido Processo Legal</h3>
+        <p>Previsto no Art. 5º, inciso LIV, da Constituição: <strong>"ninguém será privado da liberdade ou de seus bens sem o devido processo legal"</strong>.</p>
+        <ul>
+            <li><strong>Ampla defesa:</strong> direito de trazer todos os elementos para esclarecer a verdade</li>
+            <li><strong>Contraditório:</strong> direito de contestar o que é alegado contra si</li>
+            <li><strong>Presunção de inocência:</strong> culpa comprovada através de julgamento público</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ==================== TÓPICO 03 ==================== -->
+<section class="section" id="t3">
+    <div class="section-header">
+        <div class="section-icon" style="background: linear-gradient(135deg, #00d2ff, #0096c7);">🏛️</div>
+        <div>
+            <span class="topic-label" style="color: var(--accent-3);">Tópico 03</span>
+            <h2>Constituição, Direitos e Garantias Fundamentais</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-3),var(--accent-1));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📜</span> História das Constituições do Brasil</h3>
+        <p>O Brasil está em sua <strong>7ª Constituição</strong>:</p>
+        <ul>
+            <li><strong>1824:</strong> Outorgada por D. Pedro I — monarquia constitucional, 4 poderes (incluía Moderador)</li>
+            <li><strong>1891:</strong> 1ª republicana — sistema presidencialista, separação Igreja/Estado</li>
+            <li><strong>1934:</strong> Era Vargas — avanço nos direitos trabalhistas, voto feminino</li>
+            <li><strong>1946:</strong> Restauração democrática pós-Estado Novo</li>
+            <li><strong>1967/69:</strong> Ditadura militar — restrições às liberdades</li>
+            <li><strong>1988:</strong> "Constituição Cidadã" — retorno à democracia</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-1),var(--accent-6));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📋</span> Artigo 5º — Direitos e Garantias Fundamentais (Aplicados à TI)</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Inciso</th><th>Direito</th><th>Aplicação na TI</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>I</strong></td><td>Dignidade da pessoa humana</td><td>Combate ao cyberbullying e discurso de ódio online</td></tr>
+                    <tr><td><strong>II</strong></td><td>Direito à vida</td><td>Proteção de dados biométricos e históricos médicos</td></tr>
+                    <tr><td><strong>IV</strong></td><td>Liberdade de expressão</td><td>Proteção contra censura injustificada em plataformas</td></tr>
+                    <tr><td><strong>V</strong></td><td>Direito de propriedade</td><td>Proteção de propriedade intelectual e direitos autorais</td></tr>
+                    <tr><td><strong>X</strong></td><td>Intimidade e vida privada</td><td>Proteção contra coleta indevida (LGPD)</td></tr>
+                    <tr><td><strong>XI</strong></td><td>Privacidade</td><td>Ferramentas de controle de privacidade em redes sociais</td></tr>
+                    <tr><td><strong>XII</strong></td><td>Sigilo de correspondência</td><td>Criptografia em e-mails e mensagens</td></tr>
+                    <tr><td><strong>XIV</strong></td><td>Acesso à informação</td><td>Dados governamentais e transparência pública online</td></tr>
+                    <tr><td><strong>XXIII</strong></td><td>Propriedade intelectual</td><td>Proteção de criadores em plataformas de streaming</td></tr>
+                    <tr><td><strong>XXXV</strong></td><td>Acesso à justiça</td><td>Mediação digital e tribunais virtuais</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-4),var(--accent-2));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📋</span> Principais Leis de Direito Digital no Brasil</h3>
+        <ul>
+            <li><strong>Marco Civil da Internet</strong> (Lei nº 12.965/2014) — princípios, neutralidade, privacidade</li>
+            <li><strong>LGPD</strong> (Lei nº 13.709/2018) — proteção de dados pessoais, inspirada na GDPR</li>
+            <li><strong>Código de Defesa do Consumidor</strong> (Lei nº 8.078/1990) — aplicável ao e-commerce</li>
+            <li><strong>Lei Carolina Dieckmann</strong> (Lei nº 12.737/2012) — invasão de dispositivos, malware</li>
+            <li><strong>Lei do Acesso à Informação</strong> (Lei nº 12.527/2011) — transparência de dados públicos</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ==================== TÓPICO 04 ==================== -->
+<section class="section" id="t4">
+    <div class="section-header">
+        <div class="section-icon" style="background: linear-gradient(135deg, #00c9a7, #00a08a);">©️</div>
+        <div>
+            <span class="topic-label" style="color: var(--accent-6);">Tópico 04</span>
+            <h2>Direitos Autorais de Software e Produções Eletrônicas</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-6),var(--accent-3));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📚</span> Legislações Principais</h3>
+
+        <details>
+            <summary>Lei dos Direitos Autorais — Lei nº 9.610/1998</summary>
+            <div class="details-content">
+                <ul>
+                    <li>Protege obras literárias, artísticas, científicas e <strong>softwares</strong></li>
+                    <li><strong>Direitos morais:</strong> reconhecimento da autoria, integridade da obra</li>
+                    <li><strong>Direitos patrimoniais:</strong> reprodução, distribuição, comercialização</li>
+                    <li><strong>Prazo:</strong> vida do autor + <strong>70 anos</strong> após morte</li>
+                    <li><strong>Exceções:</strong> uso para estudo, crítica, paródia (fins não comerciais)</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>Lei do Software — Lei nº 9.609/1998</summary>
+            <div class="details-content">
+                <ul>
+                    <li>Protege direitos autorais de <strong>programas de computador</strong></li>
+                    <li>Ao comprar software, adquire-se o <strong>direito de uso</strong> (não a propriedade)</li>
+                    <li><strong>Proíbe engenharia reversa</strong> sem autorização</li>
+                    <li>Aplica-se a softwares nacionais e estrangeiros usados no Brasil</li>
+                    <li>Regula contratos de <strong>licença de software</strong></li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>Convenção de Berna (1886)</summary>
+            <div class="details-content">
+                <ul>
+                    <li>Tratado internacional com <strong>+170 países signatários</strong></li>
+                    <li><strong>Princípio do tratamento nacional:</strong> autores protegidos automaticamente nos demais países</li>
+                    <li><strong>Proteção automática:</strong> concedida quando a obra é criada e fixada (sem registro)</li>
+                    <li>Prazo mínimo: vida do autor + <strong>50 anos</strong></li>
+                    <li>Softwares são considerados obras protegidas</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>Acordo TRIPS (OMC, 1995)</summary>
+            <div class="details-content">
+                <ul>
+                    <li>Estabelece padrões mínimos globais de proteção à propriedade intelectual</li>
+                    <li>Programas de computador = <strong>"obras literárias"</strong> protegidas por direitos autorais</li>
+                    <li>Possibilidade de proteção por <strong>patentes</strong> para inovações técnicas específicas</li>
+                    <li>Tratamento igualitário entre nacionais e estrangeiros</li>
+                </ul>
+            </div>
+        </details>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-1),var(--accent-4));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🔑</span> Direitos Autorais × Patentes de Software</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Aspecto</th><th>Direitos Autorais</th><th>Patentes</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>O que protege</strong></td><td>A <strong>expressão</strong> do código (como é escrito)</td><td><strong>Inovações técnicas</strong> específicas (algoritmos, métodos)</td></tr>
+                    <tr><td><strong>Proteção</strong></td><td>Automática ao criar o código</td><td>Exige <strong>registro e análise</strong></td></tr>
+                    <tr><td><strong>Duração</strong></td><td>Vida + 70 anos</td><td>~20 anos</td></tr>
+                    <tr><td><strong>Requisitos</strong></td><td>Originalidade</td><td>Novidade, atividade inventiva, aplicação industrial</td></tr>
+                    <tr><td><strong>Não protege</strong></td><td>Ideias, lógica, funções</td><td>Conceitos abstratos, métodos matemáticos</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="highlight-box success">
+            <span class="label" style="color: var(--accent-6);">Ponto-chave</span>
+            <p>Dois softwares podem ter a <strong>mesma função</strong>, mas se forem escritos de maneira diferente, <strong>não há violação</strong> de direitos autorais. A proteção é sobre a <strong>expressão</strong>, não sobre a <strong>ideia</strong>.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TÓPICO 05 ==================== -->
+<section class="section" id="t5">
+    <div class="section-header">
+        <div class="section-icon" style="background: linear-gradient(135deg, #f7971e, #e0770e);">🛒</div>
+        <div>
+            <span class="topic-label" style="color: var(--accent-5);">Tópico 05</span>
+            <h2>Empresas Virtuais, Comércio Eletrônico</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-5),var(--accent-2));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🛡️</span> Código de Defesa do Consumidor (CDC) — Lei nº 8.078/1990</h3>
+        <p>O CDC é a legislação fundamental para a proteção do consumidor, inclusive no <strong>comércio eletrônico</strong>.</p>
+        <ul>
+            <li>📢 <strong>Transparência:</strong> descrições precisas de produtos, preços, prazos, políticas de troca</li>
+            <li>↩️ <strong>Direito de Arrependimento:</strong> desistência em até <strong>7 dias</strong> após o recebimento, sem justificativa, com reembolso integral</li>
+            <li>🔐 <strong>Proteção de dados pessoais</strong> em transações online</li>
+            <li>🚫 <strong>Proibição</strong> de publicidade enganosa e venda casada</li>
+            <li>📝 <strong>Contratos de adesão:</strong> cláusulas devem ser claras, sem termos abusivos</li>
+        </ul>
+
+        <div class="highlight-box warning">
+            <span class="label" style="color: var(--accent-2);">Muito cobrado em prova!</span>
+            <p>O <strong>direito de arrependimento (7 dias)</strong> é um dos itens mais cobrados. Vale quando o consumidor desiste de compra feita <strong>fora do estabelecimento comercial</strong> (internet, telefone, etc.).</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-3),var(--accent-1));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📋</span> Principais Artigos do CDC aplicados à Informática</h3>
+        <ul>
+            <li><strong>Art. 6º:</strong> Direitos básicos — informação clara, proteção contra publicidade enganosa, prevenção de danos</li>
+            <li><strong>Art. 14:</strong> Responsabilidade dos fornecedores por defeitos na prestação de serviços</li>
+            <li><strong>Art. 20:</strong> Obrigação de cumprir o serviço com perfeição — vício de qualidade implica correção, substituição ou restituição</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-6),var(--accent-5));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🌐</span> Marco Civil da Internet no E-Commerce</h3>
+        <ul>
+            <li><strong>Neutralidade de rede:</strong> todos os sites acessíveis sem discriminação</li>
+            <li><strong>Privacidade:</strong> empresas devem informar como dados são coletados/usados</li>
+            <li><strong>Responsabilidade dos provedores:</strong> por conteúdos de terceiros, condicionada a <strong>ordem judicial</strong></li>
+            <li>Empresas devem disponibilizar <strong>política de privacidade</strong> acessível</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ==================== TÓPICO 06 ==================== -->
+<section class="section" id="t6">
+    <div class="section-header">
+        <div class="section-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">🔐</div>
+        <div>
+            <span class="topic-label" style="color: var(--accent-7);">Tópico 06</span>
+            <h2>Crimes e Fraudes Eletrônicos e o Direito Penal</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-7),var(--accent-2));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📖</span> Conceitos de Direito Penal</h3>
+        <p><strong>Elementos do crime:</strong></p>
+        <ul>
+            <li><strong>Conduta:</strong> comportamento físico ou mental</li>
+            <li><strong>Dolo ou Culpa:</strong> intenção deliberada × negligência</li>
+            <li><strong>Resultado:</strong> consequência da conduta criminosa</li>
+        </ul>
+        <p><strong>Requisitos para configuração:</strong></p>
+        <ul>
+            <li><strong>Tipicidade:</strong> conduta descrita na lei penal</li>
+            <li><strong>Antijuridicidade:</strong> conduta contrária ao direito</li>
+            <li><strong>Culpabilidade:</strong> capacidade de entender a ilicitude</li>
+        </ul>
+        <p><strong>Fases do crime:</strong> Cogitação → Preparação → Execução → Consumação</p>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-1),var(--accent-3));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">💀</span> Tipos de Crimes Cibernéticos</h3>
+        <ul>
+            <li>🔓 <strong>Acesso não autorizado</strong> (hacking, invasão de sistemas)</li>
+            <li>🦠 <strong>Distribuição de malware</strong> (vírus, worms, ransomware)</li>
+            <li>🎣 <strong>Fraude cibernética</strong> (phishing, fraude de cartão de crédito)</li>
+            <li>😡 <strong>Cyberbullying e assédio online</strong></li>
+            <li>🚫 <strong>Pornografia infantil</strong></li>
+            <li>💥 <strong>Ataques DDoS</strong> (negação de serviço)</li>
+            <li>🔑 <strong>Roubo de informações confidenciais</strong></li>
+            <li>🎭 <strong>Engenharia social</strong> (phishing, pretexting)</li>
+            <li>₿ <strong>Crimes com criptomoedas</strong></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-2),var(--accent-5));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🦠</span> Principais Malwares</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Malware</th><th>Descrição</th><th>Como Evitar</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Vírus</strong></td><td>Se replicam e infectam outros arquivos</td><td>Antivírus atualizado</td></tr>
+                    <tr><td><strong>Worms</strong></td><td>Se espalham sozinhos pela rede</td><td>Sistema atualizado</td></tr>
+                    <tr><td><strong>Cavalo de Troia</strong></td><td>Parecem legítimos, mas são maliciosos</td><td>Não baixar de fontes desconhecidas</td></tr>
+                    <tr><td><strong>Ransomware</strong></td><td>Criptografa arquivos e exige resgate</td><td>Backup regular</td></tr>
+                    <tr><td><strong>Spyware</strong></td><td>Coleta informações sem consentimento</td><td>Software antiespionagem</td></tr>
+                    <tr><td><strong>Keylogger</strong></td><td>Registra teclas digitadas (senhas)</td><td>Antimalware atualizado</td></tr>
+                    <tr><td><strong>Rootkit</strong></td><td>Acesso não autorizado ao SO</td><td>Ferramentas de detecção</td></tr>
+                    <tr><td><strong>Botnet</strong></td><td>Dispositivos infectados controlados remotamente</td><td>Sistema atualizado</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-4),var(--accent-6));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">👤</span> Hackers — Terminologia</h3>
+        <ul>
+            <li><strong>Hacker:</strong> habilidades avançadas — pode ser ético (white hat) ou não</li>
+            <li><strong>Cracker:</strong> hacker envolvido em atividades <strong>maliciosas</strong></li>
+            <li><strong>Lammer / Script Kiddie:</strong> habilidade limitada, usa ferramentas prontas de outros</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-3),var(--accent-1));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🔍</span> Forense Digital</h3>
+        <p>Disciplina de <strong>coleta, análise e apresentação de evidências digitais</strong> em contextos legais.</p>
+        <p><strong>Etapas:</strong></p>
+        <ol>
+            <li><strong>Coleta de evidências:</strong> identificação e preservação (logs, registros, disco rígido, e-mails)</li>
+            <li><strong>Análise das evidências:</strong> busca de padrões e comportamentos suspeitos</li>
+            <li><strong>Apresentação de evidências:</strong> relatórios forenses claros e concisos</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-5),var(--accent-7));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">💼</span> Direito do Trabalho e Informática</h3>
+        <ul>
+            <li><strong>BYOD (Bring Your Own Device):</strong> uso de dispositivos pessoais no trabalho</li>
+            <li>Desafios: segurança da informação, privacidade do funcionário, perda/roubo de dispositivos</li>
+            <li>Empresas devem ter <strong>políticas claras</strong> e conformidade com <strong>LGPD</strong></li>
+            <li>Profissionais de TI devem conhecer leis de segurança cibernética e melhores práticas</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ==================== TÓPICO 07 ==================== -->
+<section class="section" id="t7">
+    <div class="section-header">
+        <div class="section-icon" style="background: linear-gradient(135deg, #7b68ee, #5b48c4);">🛡️</div>
+        <div>
+            <span class="topic-label" style="color: var(--accent-4);">Tópico 07</span>
+            <h2>Lei Geral de Proteção de Dados (LGPD)</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-4),var(--accent-1));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🌍</span> Contexto Internacional</h3>
+        <ul>
+            <li><strong>1970 — Lei de Hesse</strong> (Alemanha): primeira lei de proteção de dados do mundo</li>
+            <li><strong>GDPR</strong> (2018, UE): regulamento mais abrangente e rigoroso, referência global</li>
+            <li><strong>CCPA</strong> (2020, Califórnia/EUA): direitos de saber, excluir, opt-out de venda de dados</li>
+            <li><strong>LGPD</strong> (Lei nº 13.709/2018, Brasil): inspirada na GDPR, entrou em vigor em <strong>setembro de 2020</strong></li>
+        </ul>
+        <div class="highlight-box">
+            <span class="label" style="color: var(--accent-1);">Nota</span>
+            <p>As sanções administrativas da LGPD começaram a vigorar em <strong>1º de agosto de 2021</strong>.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-6),var(--accent-3));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">📊</span> Tipos de Dados</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Tipo</th><th>Definição</th><th>Exemplos</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Dados Pessoais</strong></td><td>Informações que identificam uma pessoa</td><td>Nome, CPF, e-mail, endereço, telefone</td></tr>
+                    <tr><td><strong>Dados Sensíveis</strong></td><td>Podem causar danos/discriminação se mal utilizados</td><td>Origem racial, saúde, religião, dados biométricos, orientação sexual</td></tr>
+                    <tr><td><strong>Dados Anonimizados</strong></td><td>Impossível identificar o indivíduo — <strong>irreversível</strong></td><td>Dados com todos identificadores removidos</td></tr>
+                    <tr><td><strong>Dados Pseudonimizados</strong></td><td>Difícil, mas <strong>não impossível</strong> identificar (com dados adicionais)</td><td>Nome substituído por código numérico</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-2),var(--accent-4));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">👥</span> Papéis na LGPD (Art. 5º)</h3>
+        <ul>
+            <li><strong>Titular:</strong> pessoa física dona dos dados</li>
+            <li><strong>Controlador:</strong> decide <strong>como e por que</strong> os dados serão processados (ex.: empresa de e-commerce)</li>
+            <li><strong>Operador:</strong> realiza o tratamento <strong>em nome do controlador</strong> (ex.: empresa terceirizada de pagamentos)</li>
+            <li><strong>Encarregado (DPO):</strong> canal de comunicação entre controlador, titulares e <strong>ANPD</strong></li>
+            <li><strong>ANPD</strong> (Autoridade Nacional de Proteção de Dados): fiscaliza e aplica a LGPD</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-1),var(--accent-6));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">⚙️</span> Princípios da LGPD</h3>
+        <ul>
+            <li><strong>Finalidade:</strong> tratamento para propósitos legítimos, específicos e explícitos</li>
+            <li><strong>Adequação:</strong> compatível com as finalidades informadas</li>
+            <li><strong>Necessidade:</strong> mínimo necessário para a realização das finalidades</li>
+            <li><strong>Livre Acesso:</strong> consulta facilitada e gratuita aos titulares</li>
+            <li><strong>Qualidade dos Dados:</strong> exatidão, clareza e atualização</li>
+            <li><strong>Transparência:</strong> informações claras sobre o tratamento</li>
+            <li><strong>Segurança:</strong> medidas técnicas contra acessos não autorizados</li>
+            <li><strong>Prevenção:</strong> medidas preventivas contra danos</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-3),var(--accent-5));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🏛️</span> Bases Legais para Tratamento de Dados</h3>
+        <ol>
+            <li><strong>Consentimento</strong> do titular (livre, informado, inequívoco)</li>
+            <li><strong>Cumprimento de obrigação legal</strong> ou regulatória</li>
+            <li><strong>Execução de políticas públicas</strong></li>
+            <li><strong>Estudos por órgãos de pesquisa</strong> (com anonimização)</li>
+            <li><strong>Proteção da vida</strong> do titular ou terceiro</li>
+            <li><strong>Tutela da saúde</strong></li>
+            <li><strong>Interesse legítimo</strong> do controlador</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-7),var(--accent-2));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">✅</span> Direitos dos Titulares</h3>
+        <ul>
+            <li>📋 <strong>Acesso</strong> aos seus dados pessoais</li>
+            <li>✏️ <strong>Correção</strong> de dados incompletos ou inexatos</li>
+            <li>🗑️ <strong>Eliminação</strong> de dados desnecessários</li>
+            <li>📤 <strong>Portabilidade</strong> para outros serviços/plataformas</li>
+            <li>↩️ <strong>Revogação do consentimento</strong> a qualquer momento</li>
+            <li>📢 <strong>Informação</strong> sobre o tratamento de seus dados</li>
+            <li>🔒 <strong>Anonimização ou pseudonimização</strong></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-5),var(--accent-1));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">⚠️</span> Sanções da LGPD</h3>
+        <ul>
+            <li>⚡ <strong>Advertência</strong></li>
+            <li>💰 <strong>Multa simples</strong> (até 2% do faturamento, limitada a R$ 50 milhões por infração)</li>
+            <li>💰 <strong>Multa diária</strong></li>
+            <li>🔒 <strong>Bloqueio</strong> dos dados pessoais</li>
+            <li>🗑️ <strong>Eliminação</strong> dos dados pessoais</li>
+            <li>⏸️ <strong>Suspensão parcial</strong> do banco de dados (até 6 meses, prorrogável)</li>
+            <li>💸 <strong>Indenizações</strong> por danos morais e materiais</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-4),var(--accent-6));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🚫</span> Exceções à LGPD</h3>
+        <ul>
+            <li>Dados tratados para fins <strong>exclusivamente pessoais</strong> (não econômicos)</li>
+            <li>Segurança pública, defesa nacional, investigação penal</li>
+            <li>Fins jornalísticos, artísticos, acadêmicos, científicos</li>
+            <li>Microempresas e EPP — obrigações simplificadas</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-3),var(--accent-4));border-radius:16px 16px 0 0;"></div>
+        <h3><span class="emoji">🔗</span> Conceitos de Soberania, Localização e Residência de Dados</h3>
+        <ul>
+            <li><strong>Soberania de dados:</strong> direito do país de controlar dados coletados em seu território</li>
+            <li><strong>Localização de dados:</strong> local físico onde os dados estão armazenados (data center)</li>
+            <li><strong>Residência de dados:</strong> país/jurisdição onde os dados são legalmente atribuídos</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ==================== RESUMO RÁPIDO ==================== -->
+<section class="section" id="resumo">
+    <div class="section-header">
+        <div class="section-icon" style="background: linear-gradient(135deg, #f7971e, #ffd93d);">⚡</div>
+        <div>
+            <span class="topic-label" style="color: var(--accent-5);">Bônus</span>
+            <h2>Resumão Rápido — Leis e Números para Memorizar</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-5),var(--accent-2));border-radius:16px 16px 0 0;"></div>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Lei / Norma</th><th>Número</th><th>Assunto Principal</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Constituição Federal</strong></td><td>1988</td><td>Direitos fundamentais, Art. 5º</td></tr>
+                    <tr><td><strong>CDC</strong></td><td>Lei 8.078/1990</td><td>Defesa do consumidor, arrependimento 7 dias</td></tr>
+                    <tr><td><strong>Lei dos Direitos Autorais</strong></td><td>Lei 9.610/1998</td><td>Proteção de obras, vida + 70 anos</td></tr>
+                    <tr><td><strong>Lei do Software</strong></td><td>Lei 9.609/1998</td><td>Direitos autorais de programas de computador</td></tr>
+                    <tr><td><strong>Lei Carolina Dieckmann</strong></td><td>Lei 12.737/2012</td><td>Invasão de dispositivos, 1-4 anos reclusão</td></tr>
+                    <tr><td><strong>Marco Civil da Internet</strong></td><td>Lei 12.965/2014</td><td>Princípios da Internet, neutralidade, guarda 1 ano</td></tr>
+                    <tr><td><strong>LGPD</strong></td><td>Lei 13.709/2018</td><td>Proteção de dados pessoais, ANPD, multa até R$50mi</td></tr>
+                    <tr><td><strong>Lei de Fraudes Eletrônicas</strong></td><td>Lei 14.155/2021</td><td>Aumento de penas para crimes digitais</td></tr>
+                    <tr><td><strong>Convenção de Berna</strong></td><td>1886</td><td>Proteção internacional de direitos autorais</td></tr>
+                    <tr><td><strong>GDPR</strong></td><td>2018 (UE)</td><td>Regulamento europeu de proteção de dados</td></tr>
+                    <tr><td><strong>Acordo TRIPS</strong></td><td>1995 (OMC)</td><td>Padrões globais de propriedade intelectual</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+    <p>📚 Material de estudo gerado a partir dos conteúdos da disciplina <strong>Aspectos Legais da Tecnologia da Informação</strong> — UVV</p>
+    <p style="margin-top: 8px;">Bons estudos e boa prova! 🚀</p>
+</footer>
+
+<!-- ===================== BACK TO TOP ===================== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    // Back to top visibility
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // Active nav link highlight
+    const sections = document.querySelectorAll('.section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '-100px 0px -60% 0px',
+        threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+
+    // Smooth scrolling for nav links
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+                const offset = 80;
+                const position = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top: position, behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
